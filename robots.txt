@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /admin.html
+Sitemap: https://rahilkhan4.github.io/futurelab-3d/sitemap.xml

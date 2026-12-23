@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin | FutureLab 3D</title><link rel="stylesheet" href="style.css"></head><body><main><h1>Support requests</h1>
+<form id="login"><label>Email<input id="e" type="email" required></label><label>Password<input id="p" type="password" required></label><button class="btn">Sign in</button></form><p id="msg" role="status"></p>
+<div id="panel" hidden><label>Category<select id="cat"><option value="">All</option><option>Website problem</option><option>Suggest an experiment</option><option>Collaboration</option><option>General feedback</option></select></label><button class="btn" id="out">Sign out</button><div id="list" class="grid"></div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script>
+const $=s=>document.querySelector(s);
+if(!CONFIG.SUPABASE_URL)$("#msg").textContent="Add your Supabase URL and public key in config.js first.";
+const db=CONFIG.SUPABASE_URL&&window.supabase?supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_PUBLIC_KEY):null;
+async function load(){let q=db.from("requests").select("*").order("created_at",{ascending:false}).limit(100);if($("#cat").value)q=q.eq("category",$("#cat").value);
+const{data,error}=await q;$("#msg").textContent=error?error.message:data.length+" requests shown";$("#list").replaceChildren(...(data||[]).map(r=>{const a=document.createElement("article");
+for(const t of[r.category+": "+r.subject,r.name+" ("+r.email+")",r.message,new Date(r.created_at).toLocaleString()]){const p=document.createElement("p");p.textContent=t;a.append(p)}
+const s=document.createElement("select");["new","in progress","done"].forEach(v=>s.add(new Option(v,v,false,v===r.status)));s.onchange=async()=>{const{error}=await db.from("requests").update({status:s.value}).eq("id",r.id);$("#msg").textContent=error?error.message:"Status saved"};a.append(s);return a}))}
+$("#login").onsubmit=async ev=>{ev.preventDefault();if(!db)return;const{error}=await db.auth.signInWithPassword({email:$("#e").value,password:$("#p").value});if(error)return $("#msg").textContent=error.message;$("#login").hidden=true;$("#panel").hidden=false;load()};
+$("#cat").onchange=load;$("#out").onclick=async()=>{await db.auth.signOut();location.reload()};
+</script></body></html>

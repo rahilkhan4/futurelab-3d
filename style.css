@@ -1,0 +1,14 @@
+:root{--bg:#07102b;--card:#ffffff0d;--line:#ffffff24;--cy:#35e0ff;--vi:#9b6bff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#241a5c,var(--bg) 55%) var(--bg);color:#eaf0ff;font:16px/1.65 Sora,system-ui,sans-serif}
+header,footer{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:14px 5%}nav{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto}
+a{color:var(--cy)}.logo{font-weight:700;text-decoration:none}[aria-current]{color:#fff}
+main{max-width:1000px;margin:auto;padding:0 20px 90px}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12}h2{margin-top:2.4em}
+.hero,.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:center}
+.grid article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;backdrop-filter:blur(10px);align-self:stretch}
+.scene{height:360px;touch-action:pan-y;cursor:grab}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 20px;background:linear-gradient(90deg,var(--cy),#7fa4ff);color:#07102b;font:600 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}.alt{background:#4ee08a}
+input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#101b42;color:inherit;font:inherit}header select{width:auto}label{display:block;margin:12px 0}.hp{position:absolute;left:-9999px}
+figure{margin:0 auto;max-width:380px;text-align:center}figure img{width:100%;height:auto;border-radius:50% 50% 16px 16px;border:2px solid var(--vi)}
+.time{border-left:2px solid var(--vi);padding-left:30px}.time li{margin:14px 0}.note{border-left:3px solid var(--cy);padding-left:12px}
+#bot{position:fixed;right:16px;bottom:16px;z-index:9}#chat{position:fixed;right:16px;bottom:74px;width:min(360px,92vw);background:#0d1740;border:1px solid var(--line);border-radius:14px;padding:12px;z-index:9}#log{height:260px;overflow:auto;white-space:pre-wrap}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
